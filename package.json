@@ -1,0 +1,12 @@
+{
+  "name": "streaming-hub",
+  "version": "1.0.0",
+  "description": "Streaming Hub para Stremio y Origin",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "stremio-addon-sdk": "^1.6.10"
+  }
+}
