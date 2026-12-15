@@ -2,10 +2,10 @@ const { addonBuilder, serveHTTP } = require("stremio-addon-sdk");
 
 const manifest = {
     id: "com.arizona.streaminghub",
-    version: "1.0.0",
+    version: "1.1.0",
     name: "Streaming Hub",
     description: "Plataformas de streaming para Origin y Stremio",
-    resources: ["catalog", "meta"],
+    resources: ["catalog", "meta", "stream"],
     types: ["movie"],
     idPrefixes: ["hub:"],
     catalogs: [
@@ -17,28 +17,45 @@ const manifest = {
     ]
 };
 
-const platforms = [
-    {
-        id: "hub:netflix",
-        type: "movie",
-        name: "Netflix",
-        poster: "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg",
-        posterShape: "landscape",
-        description: "Netflix España"
-    }
-];
+const netflix = {
+    id: "hub:netflix",
+    type: "movie",
+    name: "Netflix",
+    poster: "https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif",
+    posterShape: "landscape",
+    description: "Netflix España",
+    links: [
+        {
+            name: "Abrir catálogo",
+            category: "Plataformas",
+            url: "stremio:///discover"
+        }
+    ]
+};
 
 const builder = new addonBuilder(manifest);
 
 builder.defineCatalogHandler(async (args) => {
     return {
-        metas: args.id === "platforms" ? platforms : []
+        metas: args.id === "platforms" ? [netflix] : []
     };
 });
 
 builder.defineMetaHandler(async (args) => {
     return {
-        meta: platforms.find(p => p.id === args.id) || null
+        meta: args.id === netflix.id ? netflix : null
+    };
+});
+
+builder.defineStreamHandler(async (args) => {
+    return {
+        streams: args.id === netflix.id ? [
+            {
+                name: "Streaming Hub",
+                title: "Abrir catálogo",
+                externalUrl: "stremio:///discover"
+            }
+        ] : []
     };
 });
 
